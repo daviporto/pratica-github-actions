@@ -4,13 +4,17 @@ on: [push]
 
 jobs:
   run-unit-tests:
-    name: Run unit tests
-    runs-on: ubuntu-latest
+    name: Run unit tests on Node.js ${{ matrix.node-version }} and ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        node-version: [18, 20]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
           cache: npm
 
       - name: Install dependencies
